@@ -215,7 +215,8 @@ answer, score against the criteria and say which ones the answer met.
 | Topic quiz, open round | 4–6 |
 | Review (per topic) | 2–3 open |
 | Module checkpoint (across the module) | 8–12, about half choice, half open |
-| Placement check (per topic) | 3–5 open, harder ones |
+| Assessment, module screen | 3 choice, then 2 open to confirm |
+| Assessment, drill (per topic) | 1 choice, then 1 open |
 
 **Pass mark: 80%.**
 
@@ -240,11 +241,16 @@ When it was the last topic of its module, write `modules/<module>.md`.
 
 Every `done` or `known` topic has a `Next review` date in the plan. The
 intervals are **3 → 7 → 21 → 60 → 150 days**. A topic just finished gets 3
-days; a topic marked `known` in placement gets 7.
+days; a topic marked `known` in an assessment gets 7, spread out ("Assessment"
+below).
 
 - Passed (80% or more): the next interval. After 150 days, stay at 150.
 - Failed (below 50%): back to 3 days, and add the missed points to the weak
   spots.
+- Failed on its first review, for a topic a module screen marked `known`
+  (Result `assessed: module`): it was waved through. It goes back to `todo`,
+  with Result `assessed: review failed <date>` and no `Next review`, so it's
+  back in the plan and the tutor leads the learner through it in order.
 - In between: the same interval again.
 - A review before the topic is due (the learner asked for it): a pass leaves the
   date as it is; a fail moves it to 3 days from now.
@@ -271,15 +277,69 @@ wait.
 **After a break** of two weeks or more (the journal's last entry), review the
 last finished topics before any new material.
 
-## Placement: what the learner already knows
+## Assessment: what the learner already knows
 
-When the learner says they already know a topic, check before believing it: 3–5
-harder open questions or a small task. For a whole module, check its key topics,
-and mark the rest of the module `known` only if all of those pass.
+`/tutor:assess` spares the learner what they already know. For a beginner it
+finds where to start; for an experienced developer it confirms what they know,
+schedules it for review, and leaves a plan of only what's missing. It goes
+through the curriculum module by module, in plan order, and checks only `todo`
+topics.
 
-- Passed → `known`, next review in 7 days.
-- Not passed → stays `todo`. Note what they did know in the topic note, so the
-  teaching can go faster.
+**Questions.** At the level of the topic's definition of done, so that only
+someone who knows the topic answers them: the curriculum's check questions for
+the topic and its objectives, in your own words. Choice questions sort quickly;
+an open answer is needed before anything counts as `known`. A choice question
+here has three options and a fourth, "I don't know", which counts as incorrect:
+tell the learner at the start that it's better than a guess. After each answer,
+give the verdict and the key point in one sentence.
 
-Keep a placement check to about fifteen minutes. If there is more to check,
-continue another time.
+**A module, step by step:**
+
+1. **Screen**: three choice questions, each on a different key topic of the
+   module (`must` topics first, spread across the module).
+2. **3 of 3**: confirm with two open questions on two other key topics. Both
+   correct → every `todo` topic of the module becomes `known`. Otherwise, drill.
+3. **1 or 2 of 3**: drill.
+4. **0 of 3**: the module is new to the learner; all its `todo` topics stay
+   `todo`, with Result `assessed: new`.
+
+A module with fewer than five `todo` topics can't fill the screen and the
+confirmation: skip them and drill it.
+
+**Drill**: topic by topic through the module's `todo` topics, one choice
+question, and if it was right, one open question.
+
+- Both right → `known`.
+- The choice right, the open answer partly right → stays `todo`; tick in the
+  topic note the concepts the learner showed, so teaching starts from the rest.
+- Otherwise → stays `todo`, new.
+
+**When to stop.** After two modules in a row come out new (no topic known,
+after the screen or the drill), stop: the rest is most likely new too. Go on
+when the learner asks, when the scope is `all`, when the learner's background
+in `workbook.md` says they are an experienced developer, or while a module the
+background lists as marked done in the curriculum is still ahead. The learner
+can stop at any moment.
+
+**Pace.** A screened module takes about five minutes, a drilled one one or two
+minutes per topic. Record each drilled topic as soon as it's graded, and each
+module as soon as it's done, so an assessment can be stopped and continued with
+`/tutor:assess` in another session.
+
+**Results** (workbook.md, "assessment.md"):
+
+- `known` topics get the Result `assessed: module` (the module screen) or
+  `assessed: 2/2` (their own questions), and their first `Next review` as soon
+  as they are recorded: the first day from 7 days on that has fewer than three
+  reviews in the plan, counting those already scheduled. So the reviews come in
+  plan order, at most three a day, even when an assessment is continued later.
+  They keep the knowledge fresh, and a topic that was waved through goes back to
+  the plan when it fails its first review ("Reviews" above).
+- Checked topics that stay `todo` get `assessed: partly — <what's missing>` or
+  `assessed: new`. Those before the frontier become gaps (workbook.md), so the
+  tutor leads the learner through them in order.
+- What the learner got wrong goes to the topic note's weak spots, for a topic
+  that has a note.
+
+When a learner says they already know a topic outside an assessment, offer
+`/tutor:assess <topic>`: the drill for that one topic.

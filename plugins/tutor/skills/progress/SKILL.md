@@ -1,6 +1,6 @@
 ---
 name: progress
-description: Show the learner's progress in their tutor course — finished and remaining topics by module, the topic in progress, gaps and refreshes from roadmap changes, due reviews, weak spots, and recent activity. Use when the learner asks where they are, how far they've come, what's left, or what changed in the course.
+description: Show the learner's progress in their tutor course — finished and remaining topics by module, the topic in progress, gaps (from roadmap changes or an assessment) and refreshes, due reviews, weak spots, and recent activity. Use when the learner asks where they are, how far they've come, what's left, or what changed in the course.
 argument-hint: "[module]"
 ---
 

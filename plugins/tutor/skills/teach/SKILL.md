@@ -51,8 +51,9 @@ Read these files that ship with the plugin:
    in the argument is the one to explain and check.
 3. **Start the topic** if it's new: read its curriculum file in full, create
    `topics/<key>.md` (`revision` = the curriculum's current revision,
-   `stage: learn`), and set it to `doing` in the plan. For a topic already in
-   progress, read its note and continue from it. For a `refresh` topic, teach
+   `stage: learn`), and set it to `doing` in the plan. If an assessment left a
+   note, keep it: its ticked concepts are covered, so teach the rest. For a
+   topic already in progress, read its note and continue from it. For a `refresh` topic, teach
    only what changed (sync.md shows how to compare).
 4. **Find the step** from the topic note:
    - no Resources yet (a new topic, or a concept named in the argument):

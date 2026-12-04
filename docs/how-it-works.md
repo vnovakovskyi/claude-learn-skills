@@ -21,8 +21,8 @@ Run `/tutor:enroll` in the curriculum's folder, or anywhere and name the
 curriculum. The tutor asks where the workbook should go, in a dialog: next to
 the curriculum (the default), in the current folder, or any path you type. It
 refuses a place inside the curriculum or its git repository. Then it asks about
-your goal, background and time, offers a placement check for what you
-already know, and creates the workbook.
+your goal, background and time, creates the workbook, and leads you to
+`/tutor:assess` if you already know part of the course.
 
 The workbook becomes your home for the course: start Claude Code there. Its
 `.claude/settings.json` gives the session access to the curriculum and makes
@@ -109,7 +109,7 @@ edits inside a topic.
 | `todo` | Not started. |
 | `doing` | Started, not finished. |
 | `done` | Finished: definition of done met. |
-| `known` | You already knew it; a placement check confirmed it. |
+| `known` | You already knew it; an assessment confirmed it. |
 | `skipped` | You chose to skip it. |
 | `refresh` | Finished before, but the curriculum has added something to it since. |
 | `retired` | Removed from the curriculum. |

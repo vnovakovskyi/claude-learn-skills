@@ -64,12 +64,15 @@ The learner can ask for questions with answer options instead of open ones.
    across topics, a verdict and the key point after each answer, then a short
    recap of what was missed. Record each answer in its topic note as you go.
 5. **Record the result** for each topic:
-   - a line in the topic note's Reviews: date, score, next review date;
+   - a line in the topic note's Reviews: date, score, next review date (a
+     topic an assessment marked `known` may have no note yet: create it);
    - the weak spots: add what was missed, remove what has healed;
    - in `plan.md`: `Next review` by the interval rules;
    - a line in today's journal entry, and `Next:`.
 6. **A topic below 50%:** offer a short re-teach of what was missed, now or in
-   the next session (`/tutor:teach <concept>`).
+   the next session (`/tutor:teach <concept>`). A topic a module screen marked
+   `known` that fails its first review goes back to the plan instead
+   (teaching.md, "Reviews"): say so, and offer `/tutor:open <topic>`.
 
 ## Output
 
@@ -81,7 +84,7 @@ Review — <score>/<total>
 Recapped:   <what was missed, in a few words>
 Still weak: <weak spots that remain>
 Next due:   <date: topics> | nothing scheduled yet
-Next:       </tutor:teach <concept> — revisit what was missed | /tutor:open — back to <the current topic>>
+Next:       </tutor:teach <concept> — revisit what was missed | /tutor:open <topic> — it's back in your plan | /tutor:open — back to <the current topic>>
 ```
 
 ## Definition of done

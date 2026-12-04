@@ -60,6 +60,7 @@ java-roadmap-workbook/
   workbook.md              the course, the learner, and a map of the curriculum
   plan.md                  every topic in order with its status — the source of truth for progress
   journal.md               one entry per day of study, newest last
+  assessment.md            what the assessments found, module by module
   topics/                  one note per topic the learner has started
   modules/                 one note per finished module
   practice/                the learner's code and other practice work
@@ -67,7 +68,8 @@ java-roadmap-workbook/
   .claude/settings.json    access to the curriculum, and a ban on editing it
 ```
 
-Create `topics/`, `modules/` and `practice/` when their first file appears.
+Create `assessment.md`, `topics/`, `modules/` and `practice/` when their first
+file appears.
 
 ### workbook.md
 
@@ -142,7 +144,9 @@ Statuses: todo · doing · done · known · skipped · refresh · retired
   note: `topics/<key>.md`.
 - **Updated** is the date of the last status change.
 - **Result** is short: where the learner is in the topic, a quiz score,
-  `added 2026-11-01`, what changed for a refresh.
+  `added 2026-11-01`, what changed for a refresh, or what an assessment found
+  (`assessed: module`, `assessed: 2/2`, `assessed: partly — <what's missing>`,
+  `assessed: new`, `assessed: review failed <date>`).
 - Retired topics move to a final `## Retired` section.
 
 | Status | Meaning |
@@ -150,16 +154,17 @@ Statuses: todo · doing · done · known · skipped · refresh · retired
 | `todo` | Not started. |
 | `doing` | Started, not finished. |
 | `done` | Finished: met the topic's definition of done (teaching.md). |
-| `known` | The learner already knew it, and a placement check confirmed it. |
+| `known` | The learner already knew it, and an assessment confirmed it. |
 | `skipped` | The learner chose to skip it. |
 | `refresh` | Was done or known, but the curriculum has since changed it materially; the new part still has to be learned. |
 | `retired` | Removed from the curriculum. Kept for history, not counted. |
 
 **Frontier**: the last topic in plan order whose status is `doing`, `done` or
 `known`. A `todo` or `refresh` topic **before** the frontier is a **gap**:
-something behind the learner that they haven't covered, usually a topic the
-curriculum added later. A gap is not a status of its own; derive it from the
-plan.
+something behind the learner that they haven't covered: a topic the curriculum
+added later, or, when its Result starts with `assessed`, one an assessment found
+the learner doesn't know yet. A gap is not a status of its own; derive it from
+the plan.
 
 **The current topic** is, in this order: the `doing` topic (the most recently
 updated, if there are several); a `refresh` topic; the first gap; the next
@@ -182,6 +187,37 @@ One entry per day of study, appended at the end. Every skill that does
 something adds its line to today's entry (creating the entry if there is none)
 and keeps `Next:` as the last line, up to date. The last `Next:` is where the
 learner stopped.
+
+### assessment.md
+
+```markdown
+# Assessment
+
+## 2026-12-04 — every topic in scope — finished
+
+| Module | Screen | Result |
+|---|---|---|
+| 1 — Foundations & Setup | choice 3/3 · open 2/2 | known: 8 |
+| 2 — Core Java: Syntax & Control Flow | choice 3/3 · open 2/2 | known: 9 |
+| 3 — Object-Oriented Programming | choice 1/3 | drill: 7 known · 2 partly · 2 new |
+| 4 — Essential Java APIs | choice 0/3 | new |
+| 5 — Modern Java | choice 0/3 | new |
+
+Stopped after two new modules in a row (4, 5); the rest is taken as new.
+
+Missed:
+- M3 screen — when to prefer composition over inheritance — didn't know.
+- M4 screen — what `Optional.of(null)` does — chose "an empty Optional".
+```
+
+- One section per assessment, newest last. Its heading says the date it began,
+  the scope, and `in progress` or `finished`. An assessment in progress
+  continues with the first module in its scope that has no row yet. If that
+  module's drill was cut short (some of its topics have an `## Assessment` entry
+  dated since the assessment began), the drill goes on with its `todo` topics
+  that have no such entry.
+- **Missed** lists the wrong answers of the module screens in short. Drill
+  questions go in the topic notes.
 
 ### topics/\<key\>.md
 
@@ -240,6 +276,10 @@ finished:
 - Summarize the learner's answers; don't copy them word for word.
 - Sections appear as the learner reaches them and follow the curriculum: a
   topic without practice has no Practice section.
+- A topic drilled in an assessment gets a note with an `## Assessment` section:
+  the date, the questions in short and the verdicts. The concepts the learner
+  showed are ticked under Concepts, so teaching starts from the rest. A topic a
+  module screen marked `known` has no note until its first review creates one.
 
 ### modules/\<module\>.md
 
@@ -265,7 +305,8 @@ This folder is a study workbook of the `tutor` plugin. The curriculum is
 `/Users/alex/learning/java-roadmap`: read it, never change it.
 
 To study: `/tutor:open` (where am I, what's next), `/tutor:teach`,
-`/tutor:practice`, `/tutor:quiz`, `/tutor:review`, `/tutor:progress`.
+`/tutor:practice`, `/tutor:quiz`, `/tutor:review`, `/tutor:progress`,
+`/tutor:assess` (what do I already know).
 ```
 
 ### .claude/settings.json

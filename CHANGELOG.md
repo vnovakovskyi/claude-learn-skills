@@ -14,8 +14,25 @@ To see which version you have installed, run `claude plugin list`.
 
 ## [Unreleased]
 
+### Added
+
+- `assess` — finds what the learner already knows: for a beginner, where to
+  start; for an experienced developer, what to refresh and which gaps to fill.
+  It goes through the roadmap module by module: three questions with answer
+  options (each with "I don't know"), two open questions to confirm a module,
+  and topic by topic only where the answers are weak; it stops after two new
+  modules in a row unless the learner is experienced or asks to go on. What the
+  learner knows becomes `known`, with first reviews spread out at up to three
+  topics a day; the rest stays in the plan, and topics found missing behind the
+  learner become gaps the tutor leads them through. It can be stopped and
+  continued; results go to a new `assessment.md` in the workbook.
+
 ### Changed
 
+- `enroll` no longer runs its own placement check: when the learner knows part
+  of the course, it leads them on to `/tutor:assess` once the workbook exists.
+- `review`: a topic an assessment's module screen marked `known` that fails
+  its first review goes back to the plan, so the tutor teaches it.
 - `teach` no longer asks what to learn or how. It takes the current topic,
   explains it right away, and lists what to read or watch to understand it
   better: the roadmap's own sources first, then one or two checked articles or
