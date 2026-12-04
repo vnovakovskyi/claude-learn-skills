@@ -64,7 +64,8 @@ The learner can ask for questions with answer options instead of open ones.
    across topics, a verdict and the key point after each answer, then a short
    recap of what was missed. Record each answer in its topic note as you go.
 5. **Record the result** for each topic:
-   - a line in the topic note's Reviews: date, score, next review date;
+   - a line in the topic note's Reviews: date, score, next review date (a
+     topic an assessment marked `known` may have no note yet: create it);
    - the weak spots: add what was missed, remove what has healed;
    - in `plan.md`: `Next review` by the interval rules;
    - a line in today's journal entry, and `Next:`.

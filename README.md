@@ -25,6 +25,7 @@ roadmap itself is never touched.
 - [Requirements](#requirements)
 - [Install](#install)
 - [Quick start](#quick-start)
+- [Find your level](#find-your-level)
 - [How a topic goes](#how-a-topic-goes)
 - [Commands](#commands)
 - [Just talk to it](#just-talk-to-it)
@@ -39,6 +40,10 @@ roadmap itself is never touched.
 
 - **Knows where you are.** Every session starts where the last one stopped.
   `/tutor:open` shows the current topic, what's inside it, and the plan.
+- **Finds your level.** `/tutor:assess` goes through the roadmap module by
+  module and finds what you already know. A beginner learns where to start; an
+  experienced developer gets what they know confirmed and scheduled for review,
+  and a plan of only the gaps.
 - **Leads the way.** You don't have to know what comes next. `/tutor:teach`
   explains the current topic right away and gives you what to read or watch:
   the roadmap's own sources first, then articles or videos from the web, every
@@ -118,9 +123,9 @@ The tutor then:
 3. **Gets to know you**, one question at a time: your goal, what you already
    know, hours per week, the scope (for example, without optional topics), and
    whether it may write in the workbook without asking each time.
-4. **Offers a placement check** if you already know part of the course. Topics
-   you pass are marked `known`, and you skip them.
-5. **Creates the workbook** and shows your plan.
+4. **Creates the workbook** and shows your plan.
+5. **Leads you on to an assessment** if you already know part of the course
+   ([Find your level](#find-your-level)), or else to the first topic.
 
 Claude Code may ask once for permission to create the workbook, since it is
 outside the folder the session started in.
@@ -149,6 +154,50 @@ give the session access to the roadmap and protect the roadmap from edits.
 
 Next time, run `/tutor:open` or just ask "what's next?" and you continue where
 you stopped. It tells you when reviews are due.
+
+## Find your level
+
+Know part of the course already, or an experienced developer who wants to see
+what's still solid? Run `/tutor:assess`. `/tutor:enroll` leads you to it when
+you say you know some of it.
+
+It goes through the roadmap module by module:
+
+1. **A screen**: three questions with answer options on the module's key
+   topics. Every question has "I don't know", and it's better than a guess.
+2. **All three right?** Two open questions to confirm, and the whole module
+   counts as known.
+3. **One or two wrong?** It goes topic by topic through that module: one
+   question with options, then an open one.
+4. **None right?** The module is new to you, and it moves on. After two new
+   modules in a row it stops, unless you're an experienced developer or ask it
+   to go on.
+
+```text
+Assessment — every topic in scope · finished
+
+  M1  Foundations & Setup          known    8 of 8
+  M2  Core Java                    known    9 of 9
+  M3  Object-Oriented Programming  partly   7 of 11 · to learn: SOLID, Design Patterns, …
+  M4  Essential Java APIs          known    10 of 10
+  …
+
+Known:    71 topics — reviews from 2026-12-11, up to three a day
+To learn: 23 topics, starting with SOLID and Clean Code
+
+Next: /tutor:open SOLID — the first topic to learn
+```
+
+What you know becomes `known` and comes back in `/tutor:review`, a few topics a
+day, so it stays fresh and a topic waved through by mistake gets caught. What
+you don't know stays in your plan, and the tutor takes you through only that,
+in order. A topic you knew in part keeps what you showed, so teaching starts
+from the rest.
+
+A module takes about five minutes, longer where it digs in. Stop whenever you
+like: `/tutor:assess` continues where you stopped. To check one module or one
+topic: `/tutor:assess module 5`, `/tutor:assess Streams`. `/tutor:assess all`
+goes through every module without stopping early.
 
 ## How a topic goes
 
@@ -287,7 +336,8 @@ before anything new.
 
 | Command | Arguments | What it does | Writes |
 |---|---|---|---|
-| `/tutor:enroll` | `[roadmap folder or git URL] [workbook folder]` | Picks the roadmap and the workbook folder, gets to know you, offers a placement check, creates the workbook with your plan. | The new workbook |
+| `/tutor:enroll` | `[roadmap folder or git URL] [workbook folder]` | Picks the roadmap and the workbook folder, gets to know you, creates the workbook with your plan, and leads you to an assessment if you know part of it. | The new workbook |
+| `/tutor:assess` | `[module \| topic \| all]` | Finds what you already know, module by module: questions with options, open ones to confirm, topic by topic where needed. Marks it `known` with reviews and leaves the rest in the plan. | Plan, `assessment.md`, topic notes |
 | `/tutor:open` | `[topic \| module]` | Catches up with the roadmap, then shows the current topic (or the one you name) and the plan, or a module with its topics. | Nothing but the sync |
 | `/tutor:teach` | `[topic \| concept]` | Explains the topic and gives what to read or watch, then checks each concept with a question. | Topic note, plan, journal |
 | `/tutor:practice` | `[topic] [check]` | Gives the task, hints when you're stuck, reviews your work. | Topic note, plan, journal |
@@ -321,6 +371,7 @@ Every command also starts from plain words, in any language:
 | "Quiz me", "test me on Optional", "open questions please" | quizzes you |
 | "Let's review", "what's due?", "remind me about Optional" | runs a review |
 | "How far am I?", "what changed in the course?" | shows your progress |
+| "Check my level", "I already know Java", "test me on the whole roadmap" | runs an assessment |
 
 The tutor talks in the language you write in, and switches when you do. Your
 workbook is always kept in English, so it reads the same whatever language you
@@ -333,6 +384,7 @@ java-roadmap-workbook/
   workbook.md              the course, you (goal, time, scope), how the roadmap is organized
   plan.md                  every topic in order, with status, result and next review
   journal.md               one entry per day of study; the last "Next:" line is where you stopped
+  assessment.md            what the assessment found, module by module
   topics/                  one note per topic: resources, concepts, practice reviews, quizzes, weak spots
   modules/                 one note per finished module
   practice/                your code and other practice work
@@ -340,9 +392,9 @@ java-roadmap-workbook/
   .claude/settings.json    gives access to the roadmap and blocks edits to it
 ```
 
-Topic statuses in `plan.md`: `todo`, `doing`, `done`, `known` (you knew it
-already), `skipped`, `refresh` (the roadmap added something to a topic you'd
-finished), `retired` (removed from the roadmap).
+Topic statuses in `plan.md`: `todo`, `doing`, `done`, `known` (an assessment
+confirmed you knew it), `skipped`, `refresh` (the roadmap added something to a
+topic you'd finished), `retired` (removed from the roadmap).
 
 It's all plain Markdown:
 
@@ -384,10 +436,10 @@ or add `"defaultMode": "acceptEdits"` under `permissions` in the workbook's
 **I study several roadmaps.** Each roadmap gets its own workbook. Start Claude
 Code in the workbook of the course you're studying.
 
-**I already know part of the course.** Say so at enrollment: a short placement
-check marks what you know as `known`. Later, when a topic feels familiar, tell
-the tutor while it teaches: it checks each concept with a question and moves on
-quickly.
+**I already know part of the course.** Run `/tutor:assess`
+([Find your level](#find-your-level)). Later, when a topic feels familiar, run
+`/tutor:assess <topic>`, or tell the tutor while it teaches: it checks each
+concept with a question and moves on quickly.
 
 **I want to skip a topic.** Tell the tutor: the topic is marked `skipped` and
 the plan moves on. You can come back to it any time.

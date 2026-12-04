@@ -90,7 +90,7 @@ Plan:
   3. Quiz — options first, then open questions                  /tutor:quiz
 
 <Reviews due: <topics> — /tutor:review>
-<Gaps: <topics> — added to the course behind you>
+<Gaps: <topics> — <added to the course behind you | found by the assessment>>
 
 Next: </tutor:teach | /tutor:practice | /tutor:quiz, by the stage> — <what it does>
 ```

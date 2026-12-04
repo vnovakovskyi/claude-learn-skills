@@ -1,6 +1,6 @@
 ---
 name: enroll
-description: Start a course with the tutor. Takes a learning roadmap (a folder of Markdown notes, an Obsidian vault, or a git URL) and a folder for the learner's workbook, both of which can be picked in a dialog; reads the roadmap, asks about the learner's goal, background and time, optionally checks what they already know, and creates the workbook with the study plan outside the roadmap. Use when the user wants to start studying a roadmap or a course with Claude as their tutor.
+description: Start a course with the tutor. Takes a learning roadmap (a folder of Markdown notes, an Obsidian vault, or a git URL) and a folder for the learner's workbook, both of which can be picked in a dialog; reads the roadmap, asks about the learner's goal, background and time, creates the workbook with the study plan outside the roadmap, and leads a learner who already knows part of the course on to /tutor:assess. Use when the user wants to start studying a roadmap or a course with Claude as their tutor.
 argument-hint: "[curriculum folder or git URL] [workbook folder]"
 ---
 
@@ -25,8 +25,8 @@ Read these files that ship with the plugin:
 
 - `${CLAUDE_SKILL_DIR}/../../references/workbook.md` — the workbook format
   (required)
-- `${CLAUDE_SKILL_DIR}/../../references/teaching.md` — "Asking with choices",
-  "Placement" and "Ending a step"
+- `${CLAUDE_SKILL_DIR}/../../references/teaching.md` — "Asking with choices"
+  and "Ending a step"
 
 ## Hard rules
 
@@ -111,12 +111,13 @@ where the answer is a choice; ask the rest in text:
 5. whether the tutor may write in the workbook without asking each time
    (choice: yes / ask each time).
 
-### 6. Placement (optional)
+### 6. What the learner already knows
 
-If the learner already knows part of the course, offer a placement check
-(teaching.md). If the curriculum holds their own progress marks — topics marked
-done in an Obsidian vault, ticked checklists — offer to check those topics the
-same way. Topics that pass become `known`.
+Don't check it here. If the learner already knows part of the course (question
+2), or the curriculum holds their own progress marks (topics marked done in an
+Obsidian vault, ticked checklists), the next step after enrollment is
+`/tutor:assess` (step 8). Write what they told you in the Learner's Background,
+and say there when they are an experienced developer: the assessment reads it.
 
 ### 7. Create the workbook
 
@@ -126,11 +127,10 @@ As workbook.md describes:
   `revision` from `git -C <curriculum> rev-parse HEAD` (or `none`), and
   `language` (the language the learner writes in); Learner;
   Curriculum map; Notes for the tutor;
-- `plan.md`: every topic in curriculum order — `todo`, `known` from the
-  placement, `skipped` for what is out of scope;
-- `journal.md`: the first entry — enrolled, placement results, `Next:` the first
-  topic;
-- `topics/<key>.md` for topics checked in the placement;
+- `plan.md`: every topic in curriculum order — `todo`, or `skipped` for what
+  is out of scope;
+- `journal.md`: the first entry — enrolled, and `Next:` the assessment or the
+  first topic;
 - `CLAUDE.md`;
 - `.claude/settings.json`: `additionalDirectories` and the `deny` rule for the
   curriculum; `"defaultMode": "acceptEdits"` only if the learner said yes in
@@ -138,8 +138,9 @@ As workbook.md describes:
 
 ### 8. Report
 
-Report in the format below, ending with the next command. If the learner just
-says yes, continue with `/tutor:open`.
+Report in the format below, ending with the next command: `/tutor:assess` if
+the learner already knows part of the course, otherwise `/tutor:open`. If the
+learner just says yes, continue with that command.
 
 ## Output
 
@@ -150,13 +151,12 @@ Curriculum: <path> (revision <short hash> | not a git repository) — read only
 Workbook:   <path>
 
 Plan: <N> modules, <M> topics (<K> in scope<, ~<H> hours by the curriculum's estimates>)
-Already known: <topics or "none">
 First up: <topic>
 
 From now on, start Claude Code in the workbook folder. It has access to the
 curriculum there, and the curriculum is protected from edits.
 
-Next: /tutor:open — the first topic, <topic>
+Next: </tutor:assess — find out what you already know | /tutor:open — the first topic, <topic>>
 ```
 
 ## Definition of done
