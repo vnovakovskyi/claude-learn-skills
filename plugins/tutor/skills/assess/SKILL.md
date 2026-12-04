@@ -40,7 +40,8 @@ Read these files that ship with the plugin:
   confirmation of its module.
 - Check only `todo` topics. Never change the status of a `doing`, `done`,
   `known`, `skipped`, `refresh` or `retired` topic.
-- Record each module as soon as it's finished.
+- Record as you go: a drilled topic as soon as it's graded, a module as soon as
+  it's finished.
 - End the run with the next command (teaching.md, "Ending a step").
 - Never change the curriculum. Write only in the workbook.
 
@@ -68,18 +69,19 @@ Read these files that ship with the plugin:
 4. **Go module by module**, in plan order (teaching.md, "Assessment"). Before a
    module, read its topic files: objectives, check questions, definitions of
    done. Then the screen, and after it the confirmation, the drill, or "new".
-5. **Record each module** as soon as it's done:
-   - in `plan.md`: the status and Result of every topic checked, and Updated;
-   - a topic note for every drilled topic (workbook.md, "topics/");
-   - the module's row in `assessment.md`, and its missed screen questions;
-   - one line to the learner, such as "Module 3 — OOP: 7 of 11 known; to learn:
-     SOLID, design patterns".
+5. **Record as you go.** For each topic checked: its status, Result and Updated
+   in `plan.md`, and for a new `known` topic its first `Next review`
+   (teaching.md, "Assessment"):
+   - in a drill, each topic as soon as it's graded, with its topic note
+     (workbook.md, "topics/");
+   - after a screen and its confirmation, or a module that came out new, all
+     the module's topics at once.
 
-   Then apply the stop rule.
+   When the module is done, add its row and its missed screen questions to
+   `assessment.md`, and tell the learner in one line, such as "Module 3 — OOP:
+   7 of 11 known; to learn: SOLID, design patterns". Then apply the stop rule.
 6. **Finish**, when the scope is done, the stop rule ends it, or the learner
    stops:
-   - give the new `known` topics their first `Next review`, spread out
-     (teaching.md, "Assessment");
    - mark the assessment `finished`, or leave it `in progress` if the learner
      stopped before the end of the scope;
    - add a line to today's journal entry and update `Next:`;

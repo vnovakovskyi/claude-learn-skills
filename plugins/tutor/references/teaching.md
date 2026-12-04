@@ -247,6 +247,10 @@ below).
 - Passed (80% or more): the next interval. After 150 days, stay at 150.
 - Failed (below 50%): back to 3 days, and add the missed points to the weak
   spots.
+- Failed on its first review, for a topic a module screen marked `known`
+  (Result `assessed: module`): it was waved through. It goes back to `todo`,
+  with Result `assessed: review failed <date>` and no `Next review`, so it's
+  back in the plan and the tutor leads the learner through it in order.
 - In between: the same interval again.
 - A review before the topic is due (the learner asked for it): a pass leaves the
   date as it is; a fail moves it to 3 days from now.
@@ -296,7 +300,11 @@ give the verdict and the key point in one sentence.
 2. **3 of 3**: confirm with two open questions on two other key topics. Both
    correct → every `todo` topic of the module becomes `known`. Otherwise, drill.
 3. **1 or 2 of 3**: drill.
-4. **0 of 3**: the module is new to the learner; its topics stay `todo`.
+4. **0 of 3**: the module is new to the learner; all its `todo` topics stay
+   `todo`, with Result `assessed: new`.
+
+A module with fewer than five `todo` topics can't fill the screen and the
+confirmation: skip them and drill it.
 
 **Drill**: topic by topic through the module's `todo` topics, one choice
 question, and if it was right, one open question.
@@ -306,21 +314,27 @@ question, and if it was right, one open question.
   topic note the concepts the learner showed, so teaching starts from the rest.
 - Otherwise → stays `todo`, new.
 
-**When to stop.** After two modules in a row come out new, stop: the rest is
-most likely new too. Go on when the learner asks, when the scope is `all`, or
-when the learner's background in `workbook.md` says they are an experienced
-developer. The learner can stop at any moment.
+**When to stop.** After two modules in a row come out new (no topic known,
+after the screen or the drill), stop: the rest is most likely new too. Go on
+when the learner asks, when the scope is `all`, when the learner's background
+in `workbook.md` says they are an experienced developer, or while a module the
+background lists as marked done in the curriculum is still ahead. The learner
+can stop at any moment.
 
 **Pace.** A screened module takes about five minutes, a drilled one one or two
-minutes per topic. Record each module as soon as it's done, so an assessment can
-be stopped and continued with `/tutor:assess` in another session.
+minutes per topic. Record each drilled topic as soon as it's graded, and each
+module as soon as it's done, so an assessment can be stopped and continued with
+`/tutor:assess` in another session.
 
 **Results** (workbook.md, "assessment.md"):
 
 - `known` topics get the Result `assessed: module` (the module screen) or
-  `assessed: 2/2` (their own questions). Their first reviews are spread out:
-  from 7 days on, at most three topics a day, in plan order. The reviews are
-  what keeps the knowledge, and they catch a topic that was waved through.
+  `assessed: 2/2` (their own questions), and their first `Next review` as soon
+  as they are recorded: the first day from 7 days on that has fewer than three
+  reviews in the plan, counting those already scheduled. So the reviews come in
+  plan order, at most three a day, even when an assessment is continued later.
+  They keep the knowledge fresh, and a topic that was waved through goes back to
+  the plan when it fails its first review ("Reviews" above).
 - Checked topics that stay `todo` get `assessed: partly — <what's missing>` or
   `assessed: new`. Those before the frontier become gaps (workbook.md), so the
   tutor leads the learner through them in order.

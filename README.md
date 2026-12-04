@@ -169,9 +169,9 @@ It goes through the roadmap module by module:
    counts as known.
 3. **One or two wrong?** It goes topic by topic through that module: one
    question with options, then an open one.
-4. **None right?** The module is new to you, and it moves on. After two new
-   modules in a row it stops, unless you're an experienced developer or ask it
-   to go on.
+4. **None right?** The module is new to you, and it moves on. After two
+   modules in a row where you knew nothing it stops, unless you're an
+   experienced developer or ask it to go on.
 
 ```text
 Assessment — every topic in scope · finished
@@ -189,10 +189,10 @@ Next: /tutor:open SOLID — the first topic to learn
 ```
 
 What you know becomes `known` and comes back in `/tutor:review`, a few topics a
-day, so it stays fresh and a topic waved through by mistake gets caught. What
-you don't know stays in your plan, and the tutor takes you through only that,
-in order. A topic you knew in part keeps what you showed, so teaching starts
-from the rest.
+day, so it stays fresh. A topic waved through by mistake that you fail on its
+first review goes back to your plan. What you don't know stays in your plan,
+and the tutor takes you through only that, in order. A topic you knew in part
+keeps what you showed, so teaching starts from the rest.
 
 A module takes about five minutes, longer where it digs in. Stop whenever you
 like: `/tutor:assess` continues where you stopped. To check one module or one

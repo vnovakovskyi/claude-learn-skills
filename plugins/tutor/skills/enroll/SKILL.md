@@ -118,6 +118,8 @@ Don't check it here. If the learner already knows part of the course (question
 Obsidian vault, ticked checklists), the next step after enrollment is
 `/tutor:assess` (step 8). Write what they told you in the Learner's Background,
 and say there when they are an experienced developer: the assessment reads it.
+If the curriculum holds progress marks, list in the Background the modules
+marked done, so the assessment doesn't stop before it reaches them.
 
 ### 7. Create the workbook
 

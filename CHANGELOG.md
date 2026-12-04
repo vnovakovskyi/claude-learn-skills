@@ -31,6 +31,8 @@ To see which version you have installed, run `claude plugin list`.
 
 - `enroll` no longer runs its own placement check: when the learner knows part
   of the course, it leads them on to `/tutor:assess` once the workbook exists.
+- `review`: a topic an assessment's module screen marked `known` that fails
+  its first review goes back to the plan, so the tutor teaches it.
 - `teach` no longer asks what to learn or how. It takes the current topic,
   explains it right away, and lists what to read or watch to understand it
   better: the roadmap's own sources first, then one or two checked articles or

@@ -146,7 +146,7 @@ Statuses: todo · doing · done · known · skipped · refresh · retired
 - **Result** is short: where the learner is in the topic, a quiz score,
   `added 2026-11-01`, what changed for a refresh, or what an assessment found
   (`assessed: module`, `assessed: 2/2`, `assessed: partly — <what's missing>`,
-  `assessed: new`).
+  `assessed: new`, `assessed: review failed <date>`).
 - Retired topics move to a final `## Retired` section.
 
 | Status | Meaning |
@@ -210,9 +210,12 @@ Missed:
 - M4 screen — what `Optional.of(null)` does — chose "an empty Optional".
 ```
 
-- One section per assessment, newest last. Its heading says the scope and
-  `in progress` or `finished`. An assessment in progress continues with the
-  first module in its scope that has no row yet.
+- One section per assessment, newest last. Its heading says the date it began,
+  the scope, and `in progress` or `finished`. An assessment in progress
+  continues with the first module in its scope that has no row yet. If that
+  module's drill was cut short (some of its topics have an `## Assessment` entry
+  dated since the assessment began), the drill goes on with its `todo` topics
+  that have no such entry.
 - **Missed** lists the wrong answers of the module screens in short. Drill
   questions go in the topic notes.
 
@@ -274,9 +277,9 @@ finished:
 - Sections appear as the learner reaches them and follow the curriculum: a
   topic without practice has no Practice section.
 - A topic drilled in an assessment gets a note with an `## Assessment` section:
-  the questions in short and the verdicts. The concepts the learner showed are
-  ticked under Concepts, so teaching starts from the rest. A topic a module
-  screen marked `known` has no note until its first review creates one.
+  the date, the questions in short and the verdicts. The concepts the learner
+  showed are ticked under Concepts, so teaching starts from the rest. A topic a
+  module screen marked `known` has no note until its first review creates one.
 
 ### modules/\<module\>.md
 
